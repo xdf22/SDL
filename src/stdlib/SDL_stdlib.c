@@ -438,7 +438,7 @@ double SDL_scalbn(double x, int n)
 
 float SDL_scalbnf(float x, int n)
 {
-#ifdef HAVE_SCALBNF
+#if defined(HAVE_SCALBNF) && !defined (__NDS__)
     return scalbnf(x, n);
 #else
     return (float)SDL_scalbn((double)x, n);

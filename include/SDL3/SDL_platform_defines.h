@@ -473,6 +473,16 @@
 #define SDL_PLATFORM_3DS 1
 #endif
 
+#ifdef __NDS__
+
+/**
+ * A preprocessor macro that is only defined if compiling for Nintendo DS.
+ *
+ * \since This macro is available since SDL 3.2.0.
+ */
+#define SDL_PLATFORM_NDS 1
+#endif
+
 #ifdef __NGAGE__
 
 /**

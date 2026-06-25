@@ -46,6 +46,11 @@
 #endif
 #endif
 
+// not sure how else to disable this
+#ifdef SDL_PLATFORM_NDS
+#undef HAVE_ATOMIC_EXCHANGE_N
+#endif
+
 /*
   If any of the operations are not provided then we must emulate some
   of them. That means we need a nice implementation of spin locks

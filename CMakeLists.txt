@@ -215,7 +215,7 @@ if(EMSCRIPTEN)
   set(SDL_SHARED_AVAILABLE OFF)
 endif()
 
-if(VITA OR PSP OR PS2 OR N3DS OR RISCOS OR NGAGE OR DOS)
+if(VITA OR PSP OR PS2 OR N3DS OR NINTENDO_DS OR RISCOS OR NGAGE OR DOS)
   set(SDL_SHARED_AVAILABLE OFF)
 endif()
 
@@ -3449,7 +3449,42 @@ elseif(N3DS)
     "${SDL3_SOURCE_DIR}/src/io/n3ds/*.c"
     "${SDL3_SOURCE_DIR}/src/io/n3ds/*.h"
   )
+elseif(NINTENDO_DS)
+  set(SDL_FILESYSTEM_NDS 1)
+  sdl_glob_sources("${SDL3_SOURCE_DIR}/src/filesystem/nds/*.c")
+  set(HAVE_SDL_FILESYSTEM TRUE)
 
+  if(SDL_JOYSTICK)
+    set(SDL_JOYSTICK_NDS 1)
+    sdl_glob_sources("${SDL3_SOURCE_DIR}/src/joystick/nds/*.c")
+    set(HAVE_SDL_JOYSTICK TRUE)
+  endif()
+
+  set(SDL_TIME_UNIX 1)
+  sdl_glob_sources("${SDL3_SOURCE_DIR}/src/unix/nds/*.c")
+  set(HAVE_SDL_TIME TRUE)
+
+  set(SDL_TIMER_NDS 1)
+  sdl_glob_sources("${SDL3_SOURCE_DIR}/src/timer/nds/*.c")
+  set(HAVE_SDL_TIMERS TRUE)
+
+  set(SDL_FSOPS_POSIX 1)
+  sdl_sources("${SDL3_SOURCE_DIR}/src/filesystem/posix/SDL_sysfsops.c")
+  set(HAVE_SDL_FSOPS TRUE)
+
+  if(SDL_VIDEO)
+    set(SDL_VIDEO_DRIVER_NDS 1)
+    sdl_glob_sources(
+      "${SDL3_SOURCE_DIR}/src/video/nds/*.c"
+      "${SDL3_SOURCE_DIR}/src/video/nds/*.h"
+    )
+    set(HAVE_SDL_VIDEO TRUE)
+  endif()
+
+  sdl_glob_sources(
+    "${SDL3_SOURCE_DIR}/src/io/generic/*.c"
+    "${SDL3_SOURCE_DIR}/src/io/generic/*.h"
+  )
 elseif(DOS)
   sdl_glob_sources("${SDL3_SOURCE_DIR}/src/main/dos/*.c")
   sdl_glob_sources("${SDL3_SOURCE_DIR}/src/core/dos/*.c")
@@ -3830,8 +3865,8 @@ endif()
 
 # We always need to have threads and timers around
 if(NOT HAVE_SDL_THREADS)
-  # The Emscripten and N-Gage platform has been carefully vetted to work without threads
-  if(EMSCRIPTEN OR NGAGE)
+  # The Emscripten, N-Gage and Nintendo DS platforms has been carefully vetted to work without threads
+  if(EMSCRIPTEN OR NGAGE OR NINTENDO_DS)
     set(SDL_THREADS_DISABLED 1)
     sdl_glob_sources(
       "${SDL3_SOURCE_DIR}/src/thread/generic/*.c"

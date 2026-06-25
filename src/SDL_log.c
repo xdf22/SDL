@@ -800,6 +800,15 @@ static void SDLCALL SDL_LogOutput(void *userdata, int category, SDL_LogPriority 
             (void)fclose(pFile);
         }
     }
+#elif defined(SDL_PLATFORM_NDS)
+    {
+        FILE *pFile;
+        pFile = fopen("sd:/SDL_Log.txt", "a");
+        if (pFile) {
+            (void)fprintf(pFile, "%s%s\n", GetLogPriorityPrefix(priority), message);
+            (void)fclose(pFile);
+        }
+    }
 #elif defined(SDL_PLATFORM_NGAGE)
     {
         NGAGE_DebugPrintf("%s%s", GetLogPriorityPrefix(priority), message);
